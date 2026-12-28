@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { registerUser } from "../services/authService";
-
+import { useAuth } from "../context/authContext";
 const dotPatternStyle = {
   backgroundImage: "radial-gradient(rgba(154, 104, 72, 0.14) 1px, transparent 1px)",
   backgroundSize: "22px 22px",
@@ -35,7 +34,7 @@ function getPasswordStrength(value) {
 
 function Register() {
   const navigate = useNavigate();
-
+  const { register } = useAuth();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -61,7 +60,7 @@ function Register() {
     setLoading(true);
 
     try {
-      await registerUser(formData);
+      await register(formData);
       navigate("/");
     } catch (err) {
       setError(

@@ -5,6 +5,7 @@ import BookDetails from "./pages/bookDetail";
 import Login from "./pages/login";
 import Register from "./pages/register"
 import Browse from "./pages/browse"
+// import StudentProfile from "./pages/studentProfile"
 
 
 function App() {

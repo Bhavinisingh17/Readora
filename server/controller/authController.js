@@ -2,7 +2,6 @@
 const User = require("../model/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const { get } = require("../routes/authRoutes");
 
 // REGISTER USER
 const registerUser = async (req, res) => {
@@ -41,16 +40,28 @@ const registerUser = async (req, res) => {
       email: email.toLowerCase().trim(),
       password: hashedPassword,
     });
+const token = jwt.sign(
+  { id: user._id },
+  process.env.JWT_SECRET,
+  { expiresIn: "7d" }
+);
 
-    res.status(201).json({
-      success: true,
-      message: "Registration successful",
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-      },
-    });
+res.cookie("token", token, {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax",
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+});
+
+res.status(201).json({
+  success: true,
+  message: "Registration successful",
+  user: {
+    id: user._id,
+    name: user.name,
+    email: user.email,
+  },
+});
 
   } catch (error) {
     res.status(500).json({
@@ -99,10 +110,17 @@ const loginUser = async (req, res) => {
       { expiresIn: "7d" }
     );
 
+    res.cookie("token", token, {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax",
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+});
+
+
     res.status(200).json({
       success: true,
       message: "Login successful",
-      token,
       user: {
         id: user._id,
         name: user.name,
