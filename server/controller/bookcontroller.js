@@ -2,7 +2,7 @@ const Book = require("../model/Book");
 
 const getBooks = async (req, res) => {
     try{
-            const books = await Book.find();
+       const books = await Book.find();
       res.status(200).json({
       success: true,
       count: books.length,

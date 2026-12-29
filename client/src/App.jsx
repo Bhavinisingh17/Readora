@@ -5,7 +5,7 @@ import BookDetails from "./pages/bookDetail";
 import Login from "./pages/login";
 import Register from "./pages/register"
 import Browse from "./pages/browse"
-// import StudentProfile from "./pages/studentProfile"
+import Profile from "./components/profile"
 
 
 function App() {
@@ -19,6 +19,7 @@ function App() {
         <Route path="/login" element={<Login/>}/>
         <Route path="/register" element={<Register/>}/>
         <Route path="/browse" element={<Browse/>}/>
+        <Route path="/profile" element={<Profile/>}/>
       </Routes>
     </BrowserRouter>
   );
